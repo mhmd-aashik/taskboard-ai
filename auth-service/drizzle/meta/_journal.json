@@ -8,6 +8,13 @@
       "when": 1797102166933,
       "tag": "0000_colossal_nomad",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797103948971,
+      "tag": "0001_red_smasher",
+      "breakpoints": true
     }
   ]
 }
