@@ -17,6 +17,7 @@ import { UpdateTaskDto } from './dto/update-task.dto.js';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { MoveTaskDto } from './dto/move-task.dto.js';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -63,5 +64,15 @@ export class TasksController {
     @Param('id', ParseUUIDPipe) taskId: string,
   ) {
     return this.tasksService.remove(userId, taskId);
+  }
+
+  @Patch('tasks/:id/move')
+  move(
+    @CurrentUser('id') userId: string,
+    @Param('id', ParseUUIDPipe)
+    taskId: string,
+    @Body() dto: MoveTaskDto,
+  ) {
+    return this.tasksService.move(userId, taskId, dto);
   }
 }
