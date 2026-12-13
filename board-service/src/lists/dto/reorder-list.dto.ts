@@ -5,4 +5,8 @@ export class ReorderListDto {
   @Min(0)
   @Max(100000)
   targetIndex: number;
+
+  @IsInt()
+  @Min(1)
+  expectedVersion: number;
 }
