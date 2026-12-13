@@ -16,6 +16,7 @@ import { UpdateListDto } from './dto/update-list.dto.js';
 
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+import { ReorderListDto } from './dto/reorder-list.dto.js';
 
 @Controller()
 @UseGuards(JwtAuthGuard)
@@ -54,5 +55,15 @@ export class ListsController {
     @Param('id', ParseUUIDPipe) listId: string,
   ) {
     return this.listsService.remove(userId, listId);
+  }
+
+  @Patch('lists/:id/reorder')
+  reorder(
+    @CurrentUser('id') userId: string,
+    @Param('id', ParseUUIDPipe)
+    listId: string,
+    @Body() dto: ReorderListDto,
+  ) {
+    return this.listsService.reorder(userId, listId, dto);
   }
 }
