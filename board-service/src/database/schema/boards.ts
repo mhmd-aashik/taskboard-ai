@@ -6,6 +6,7 @@ import {
   boolean,
   timestamp,
   index,
+  integer,
 } from 'drizzle-orm/pg-core';
 
 export const boards = pgTable(
@@ -28,6 +29,8 @@ export const boards = pgTable(
       .notNull(),
 
     isArchived: boolean('is_archived').default(false).notNull(),
+
+    version: integer('version').default(1).notNull(),
 
     createdAt: timestamp('created_at', {
       withTimezone: true,

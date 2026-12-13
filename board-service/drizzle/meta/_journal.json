@@ -15,6 +15,13 @@
       "when": 1797151102788,
       "tag": "0001_fair_maginty",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797172691482,
+      "tag": "0002_silly_princess_powerful",
+      "breakpoints": true
     }
   ]
 }
