@@ -6,6 +6,8 @@ import { AuthModule } from './auth/auth.module.js';
 import { BoardsModule } from './boards/boards.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
+import { ListsModule } from './lists/lists.module.js';
+import { TasksModule } from './tasks/tasks.module.js';
 
 @Module({
   imports: [
@@ -16,6 +18,8 @@ import { HealthModule } from './health/health.module.js';
     BoardsModule,
     DatabaseModule,
     HealthModule,
+    ListsModule,
+    TasksModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -8,6 +8,13 @@
       "when": 1797146492883,
       "tag": "0000_chilly_rockslide",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797151102788,
+      "tag": "0001_fair_maginty",
+      "breakpoints": true
     }
   ]
 }

@@ -46,16 +46,26 @@ export class BoardsService {
   }
 
   async findOne(userId: string, boardId: string) {
-    const [board] = await this.db
-      .select()
-      .from(boards)
-      .where(
+    const board = await this.db.query.boards.findFirst({
+      where: (boards, { eq, and }) =>
         and(
           eq(boards.id, boardId),
           eq(boards.ownerId, userId),
           eq(boards.isArchived, false),
         ),
-      );
+
+      with: {
+        lists: {
+          orderBy: (lists, { asc }) => [asc(lists.position), asc(lists.id)],
+
+          with: {
+            tasks: {
+              orderBy: (tasks, { asc }) => [asc(tasks.position), asc(tasks.id)],
+            },
+          },
+        },
+      },
+    });
 
     if (!board) {
       throw new NotFoundException('Board not found');
@@ -63,7 +73,6 @@ export class BoardsService {
 
     return board;
   }
-
   async update(userId: string, boardId: string, dto: UpdateBoardDto) {
     if (Object.keys(dto).length === 0) {
       throw new BadRequestException('No fields to update');
