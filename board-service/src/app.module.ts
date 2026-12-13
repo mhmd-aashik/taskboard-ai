@@ -4,6 +4,8 @@ import { AppService } from './app.service.js';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from './auth/auth.module.js';
 import { BoardsModule } from './boards/boards.module.js';
+import { DatabaseModule } from './database/database.module.js';
+import { HealthModule } from './health/health.module.js';
 
 @Module({
   imports: [
@@ -12,6 +14,8 @@ import { BoardsModule } from './boards/boards.module.js';
     }),
     AuthModule,
     BoardsModule,
+    DatabaseModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
